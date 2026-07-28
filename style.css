@@ -1,5 +1,5 @@
 /* ===========================
-   GOOGLE FONT
+   GENERAL
 =========================== */
 
 *{
@@ -15,29 +15,33 @@ html{
 
 body{
     overflow-x:hidden;
-    background:linear-gradient(135deg,#fff8ef,#fde7c7,#fffaf3);
+    background:linear-gradient(135deg,#FFF8F0,#FBE6D4,#FFFDF8);
     color:#3B2416;
 }
 
 /* ===========================
-        NAVBAR
+   NAVBAR
 =========================== */
 
 .navbar{
-    background:rgba(61,38,21,.75);
-    backdrop-filter:blur(15px);
+    background:rgba(61,36,22,.85);
+    backdrop-filter:blur(10px);
     padding:15px 0;
 }
 
 .navbar-brand{
-    color:#FFD369!important;
+    color:#FFD369 !important;
 }
 
 .nav-link{
-    color:white!important;
+    color:white !important;
     margin-left:20px;
-    transition:.4s;
+    transition:.3s;
     position:relative;
+}
+
+.nav-link:hover{
+    color:#FFD369 !important;
 }
 
 .nav-link::after{
@@ -45,10 +49,10 @@ body{
     position:absolute;
     left:0;
     bottom:-5px;
-    width:0%;
+    width:0;
     height:2px;
     background:#FFD369;
-    transition:.4s;
+    transition:.3s;
 }
 
 .nav-link:hover::after{
@@ -56,77 +60,75 @@ body{
 }
 
 /* ===========================
-        HERO
+   HERO
 =========================== */
 
 .hero{
     min-height:100vh;
     display:flex;
     align-items:center;
-    position:relative;
+    padding-top:100px;
 }
 
 .hero h1{
-    font-size:65px;
+    font-size:60px;
     font-weight:800;
     line-height:1.2;
 }
 
 .hero p{
+    margin-top:20px;
     font-size:20px;
-    margin-top:25px;
-    color:#5d4037;
+    line-height:1.8;
 }
 
 .gold{
     color:#C58B00;
-    font-weight:700;
 }
 
 /* ===========================
-      BUTTON
+   BUTTONS
 =========================== */
 
 .btn-warning{
-    padding:15px 40px;
-    border-radius:50px;
-    font-size:20px;
-    font-weight:600;
-    transition:.4s;
-    box-shadow:0 10px 30px rgba(0,0,0,.15);
+    background:#D4AF37;
+    border:none;
+    color:#fff;
+    transition:.3s;
 }
 
 .btn-warning:hover{
-    transform:translateY(-6px) scale(1.05);
+    transform:translateY(-5px);
+}
+
+.btn-danger:hover{
+    transform:translateY(-5px);
 }
 
 /* ===========================
-        IMAGE
+   IMAGE
 =========================== */
-
-.photo{
-    position:relative;
-}
 
 .photo img{
 
-    width:380px;
+    width:370px;
+
     border-radius:50%;
-    border:10px solid white;
+
+    border:8px solid white;
 
     box-shadow:
     0 0 20px #D4AF37,
-    0 0 40px #D4AF37,
-    0 0 70px rgba(212,175,55,.5);
+    0 0 40px rgba(212,175,55,.6);
 
-    animation:float 4s ease-in-out infinite;
+    animation:float 4s infinite ease-in-out;
 
 }
 
 @keyframes float{
 
 0%{
-transform:translateY(0px);
+transform:translateY(0);
 }
 
 50%{
@@ -134,33 +136,40 @@ transform:translateY(-18px);
 }
 
 100%{
-transform:translateY(0px);
+transform:translateY(0);
 }
 
 }
 
 /* ===========================
-    FLOWERS
+   FLOWERS
 =========================== */
 
 .flowers{
+
 position:fixed;
-width:100%;
-height:100%;
-pointer-events:none;
-overflow:hidden;
+
 top:0;
 left:0;
+
+width:100%;
+height:100%;
+
+pointer-events:none;
+
 z-index:-1;
+
+overflow:hidden;
+
 }
 
 .flowers span{
 
 position:absolute;
 
-font-size:35px;
+font-size:32px;
 
-animation:flower 12s linear infinite;
+animation:fall 10s linear infinite;
 
 }
 
@@ -171,51 +180,45 @@ animation-delay:0s;
 
 .flowers span:nth-child(2){
 left:20%;
-animation-delay:3s;
+animation-delay:2s;
 }
 
 .flowers span:nth-child(3){
 left:40%;
-animation-delay:6s;
+animation-delay:5s;
 }
 
 .flowers span:nth-child(4){
 left:60%;
-animation-delay:2s;
+animation-delay:1s;
 }
 
 .flowers span:nth-child(5){
 left:80%;
-animation-delay:5s;
+animation-delay:4s;
 }
 
 .flowers span:nth-child(6){
 left:95%;
-animation-delay:8s;
+animation-delay:7s;
 }
 
-@keyframes flower{
+@keyframes fall{
 
 0%{
-
-transform:translateY(-120px) rotate(0deg);
-
+transform:translateY(-120px) rotate(0);
 opacity:1;
-
 }
 
 100%{
-
 transform:translateY(110vh) rotate(360deg);
-
 opacity:.2;
-
 }
 
 }
 
 /* ===========================
-      GIFT POPUP
+   MESSAGE POPUP
 =========================== */
 
 .gift-popup{
@@ -228,13 +231,12 @@ top:0;
 width:100%;
 height:100%;
 
-background:rgba(0,0,0,.75);
-
 display:none;
 
 justify-content:center;
-
 align-items:center;
+
+background:rgba(0,0,0,.75);
 
 z-index:999;
 
@@ -244,80 +246,401 @@ z-index:999;
 
 background:white;
 
+padding:40px;
+
 width:600px;
 
 max-width:90%;
 
-padding:45px;
-
-border-radius:25px;
+border-radius:20px;
 
 text-align:center;
 
-animation:popup .6s;
-
-box-shadow:0 20px 60px rgba(0,0,0,.3);
-
-}
-
-.gift-box h1{
-
-color:#9D5C2D;
-
-font-weight:800;
-
-margin-bottom:15px;
-
-}
-
-.gift-box h2{
-
-margin-bottom:20px;
-
-}
-
-.gift-box p{
-
-font-size:20px;
-
-line-height:1.8;
+animation:popup .5s;
 
 }
 
 @keyframes popup{
 
 from{
-
 transform:scale(.5);
-
 opacity:0;
-
 }
 
 to{
-
 transform:scale(1);
-
 opacity:1;
+}
+
+}
+
+/* ===========================
+   SURPRISE TERMINAL
+=========================== */
+
+.secret-modal{
+
+position:fixed;
+
+left:0;
+top:0;
+
+width:100%;
+height:100%;
+
+display:none;
+
+justify-content:center;
+align-items:center;
+
+background:rgba(0,0,0,.9);
+
+z-index:9999;
+
+}
+
+.secret-box{
+
+width:700px;
+
+max-width:95%;
+
+background:#1e1e1e;
+
+padding:35px;
+
+border-radius:15px;
+
+color:#00ff88;
+
+font-family:monospace;
+
+box-shadow:0 0 40px black;
+
+}
+
+#terminalText{
+
+font-size:18px;
+
+line-height:2;
+
+white-space:pre-line;
+
+}
+
+#meme{
+
+background:white;
+
+color:black;
+
+padding:30px;
+
+border-radius:20px;
+
+animation:popup .6s;
+
+}
+
+/* ===========================
+   RESPONSIVE
+=========================== */
+
+@media(max-width:992px){
+
+.hero{
+text-align:center;
+}
+
+.hero h1{
+font-size:42px;
+}
+
+.photo img{
+width:260px;
+margin-top:40px;
+}
+
+}
+
+@media(max-width:576px){
+
+.hero h1{
+font-size:34px;
+}
+
+.hero p{
+font-size:17px;
+}
+
+.btn{
+width:100%;
+margin-bottom:15px;
+}
+
+}
+/* ===========================
+   SURPRISE MODAL
+=========================== */
+
+.secret-modal{
+
+    position:fixed;
+    left:0;
+    top:0;
+
+    width:100%;
+    height:100%;
+
+    display:none;
+
+    justify-content:center;
+    align-items:center;
+
+    background:rgba(0,0,0,.85);
+
+    z-index:9999;
+
+    padding:20px;
+
+}
+
+.secret-box{
+
+    width:800px;
+    max-width:95%;
+
+    background:#1e1e1e;
+
+    color:#00ff88;
+
+    border-radius:20px;
+
+    padding:40px;
+
+    box-shadow:0 0 40px rgba(0,0,0,.5);
+
+    animation:popup .6s;
+
+}
+
+/* ===========================
+   TERMINAL
+=========================== */
+
+#terminal{
+
+    font-family:Consolas,monospace;
+
+}
+
+#terminal h3{
+
+    color:white;
+
+}
+
+#terminalText{
+
+    white-space:pre-line;
+
+    font-size:18px;
+
+    line-height:2;
+
+    color:#00ff88;
+
+}
+
+/* ===========================
+   MEME
+=========================== */
+
+#meme{
+
+    display:none;
+
+    text-align:center;
+
+    background:white;
+
+    color:#333;
+
+    border-radius:20px;
+
+    padding:30px;
+
+}
+
+#meme img{
+
+    border-radius:20px;
+
+    transition:.5s;
+
+    box-shadow:0 15px 35px rgba(0,0,0,.25);
+
+}
+
+#meme img:hover{
+
+    transform:scale(1.05) rotate(-2deg);
+
+}
+
+#meme h2{
+
+    font-weight:700;
+
+}
+
+#meme h3{
+
+    color:#666;
+
+}
+
+/* ===========================
+   BUTTONS
+=========================== */
+
+.btn-success{
+
+    border-radius:50px;
+
+    padding:12px 35px;
+
+    font-size:18px;
+
+    transition:.4s;
+
+}
+
+.btn-success:hover{
+
+    transform:translateY(-5px);
+
+}
+
+/* ===========================
+   SCROLLBAR
+=========================== */
+
+::-webkit-scrollbar{
+
+    width:10px;
+
+}
+
+::-webkit-scrollbar-track{
+
+    background:#f2e7da;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+    background:#9D5C2D;
+
+    border-radius:20px;
+
+}
+
+::-webkit-scrollbar-thumb:hover{
+
+    background:#6f3f1e;
+
+}
+
+/* ===========================
+   SELECTION
+=========================== */
+
+::selection{
+
+    background:#D4AF37;
+
+    color:white;
+
+}
+
+/* ===========================
+   SHINE EFFECT
+=========================== */
+
+.photo{
+
+    position:relative;
+
+}
+
+.photo::before{
+
+    content:'';
+
+    position:absolute;
+
+    width:120px;
+
+    height:450px;
+
+    background:rgba(255,255,255,.4);
+
+    transform:rotate(25deg);
+
+    left:-200px;
+
+    top:-40px;
+
+    animation:shine 5s infinite;
+
+}
+
+@keyframes shine{
+
+0%{
+
+left:-250px;
+
+}
+
+100%{
+
+left:550px;
 
 }
 
 }
 
 /* ===========================
-    TYPING TEXT
+   GLOWING TITLE
+=========================== */
+
+.hero h1{
+
+    text-shadow:
+
+    0 0 10px rgba(212,175,55,.3),
+
+    0 0 20px rgba(212,175,55,.2);
+
+}
+
+/* ===========================
+   TYPING
 =========================== */
 
 #typing{
 
-color:#9D5C2D;
+    color:#9D5C2D;
 
-font-weight:800;
+    font-weight:800;
 
 }
 
 /* ===========================
-      RESPONSIVE
+   RESPONSIVE
 =========================== */
 
 @media(max-width:992px){
@@ -326,31 +649,49 @@ font-weight:800;
 
 text-align:center;
 
-padding:70px 0;
+padding:80px 0;
 
 }
 
 .hero h1{
 
-font-size:42px;
+font-size:45px;
+
+}
+
+.hero p{
+
+font-size:18px;
 
 }
 
 .photo img{
 
-width:260px;
+width:280px;
 
 margin-top:40px;
 
 }
 
+.secret-box{
+
+padding:25px;
+
 }
 
-@media(max-width:576px){
+#terminalText{
+
+font-size:15px;
+
+}
+
+}
+
+@media(max-width:768px){
 
 .hero h1{
 
-font-size:34px;
+font-size:36px;
 
 }
 
@@ -360,9 +701,95 @@ font-size:17px;
 
 }
 
-.btn-warning{
+.btn-warning,
+.btn-danger{
 
 width:100%;
+margin-bottom:15px;
+
+}
+
+#meme img{
+
+width:100%;
+
+}
+
+.secret-box{
+
+padding:20px;
+
+}
+
+}
+
+@media(max-width:576px){
+
+.navbar-brand{
+
+font-size:24px;
+
+}
+
+.hero{
+
+padding-top:100px;
+
+}
+
+.hero h1{
+
+font-size:30px;
+
+}
+
+.gold{
+
+font-size:18px;
+
+}
+
+.photo img{
+
+width:220px;
+
+}
+
+.gift-box{
+
+padding:25px;
+
+}
+
+.gift-box p{
+
+font-size:17px;
+
+}
+
+.secret-box{
+
+border-radius:15px;
+
+}
+
+#terminalText{
+
+font-size:14px;
+
+line-height:1.7;
+
+}
+
+#meme h2{
+
+font-size:24px;
+
+}
+
+#meme h3{
+
+font-size:20px;
 
 }
 
