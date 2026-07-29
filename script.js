@@ -1,33 +1,43 @@
-// ==========================
-// Typing Effect
-// ==========================
+// ============================
+// PRELOADER
+// ============================
+
+window.addEventListener("load", () => {
+    const preloader = document.getElementById("preloader");
+
+    setTimeout(() => {
+        preloader.style.opacity = "0";
+        preloader.style.visibility = "hidden";
+    }, 1200);
+});
+
+// ============================
+// TYPING EFFECT
+// ============================
+
+const typingText = document.getElementById("typing");
 
 const words = [
-    "has one great mentor.",
-    "starts with a great teacher.",
-    "needs an inspiring guide.",
-    "becomes successful with the right Guru."
+    "Every Great Developer has one Great Mentor.",
+    "Teachers inspire dreams.",
+    "Learning never stops.",
+    "Happy Guru Purnima Sir 🌸"
 ];
 
 let wordIndex = 0;
 let charIndex = 0;
 let deleting = false;
 
-const typing = document.getElementById("typing");
-
 function typeEffect() {
 
-    if (!typing) return;
-
-    let current = words[wordIndex];
+    const currentWord = words[wordIndex];
 
     if (!deleting) {
 
-        typing.innerHTML = current.substring(0, charIndex);
+        typingText.textContent =
+            currentWord.substring(0, charIndex++);
 
-        charIndex++;
-
-        if (charIndex > current.length) {
+        if (charIndex > currentWord.length) {
 
             deleting = true;
 
@@ -38,9 +48,8 @@ function typeEffect() {
 
     } else {
 
-        typing.innerHTML = current.substring(0, charIndex);
-
-        charIndex--;
+        typingText.textContent =
+            currentWord.substring(0, charIndex--);
 
         if (charIndex < 0) {
 
@@ -48,327 +57,341 @@ function typeEffect() {
 
             wordIndex++;
 
-            if (wordIndex >= words.length) {
-
+            if (wordIndex >= words.length)
                 wordIndex = 0;
-
-            }
-
         }
 
     }
 
-    setTimeout(typeEffect, deleting ? 45 : 90);
+    setTimeout(typeEffect, deleting ? 40 : 80);
 
 }
 
 typeEffect();
 
+// ============================
+// SMOOTH SCROLL
+// ============================
 
-// ==========================
-// Message Popup
-// ==========================
+function scrollToSurprise() {
 
-const popup = document.getElementById("popup");
+    document
+        .getElementById("surprise")
+        .scrollIntoView({
 
-const giftBtn = document.getElementById("giftBtn");
+            behavior: "smooth"
 
-if (giftBtn) {
-
-    giftBtn.onclick = function () {
-
-        popup.style.display = "flex";
-
-    }
+        });
 
 }
 
-function closeGift() {
+// ============================
+// FLOATING HEARTS
+// ============================
 
-    popup.style.display = "none";
+const heartContainer = document.getElementById("hearts");
+
+function createHeart() {
+
+    const heart = document.createElement("div");
+
+    heart.className = "heart";
+
+    heart.innerHTML = "❤️";
+
+    heart.style.left = Math.random() * 100 + "%";
+
+    heart.style.bottom = "-30px";
+
+    heart.style.fontSize =
+        18 + Math.random() * 18 + "px";
+
+    heartContainer.appendChild(heart);
+
+    setTimeout(() => {
+
+        heart.remove();
+
+    }, 6000);
 
 }
 
+setInterval(createHeart, 900);
 
-// ==========================
-// Surprise Button
-// ==========================
+// ============================
+// MOUSE SPARKLES
+// ============================
+
+document.addEventListener("mousemove", (e) => {
+
+    const sparkle = document.createElement("div");
+
+    sparkle.className = "sparkle";
+
+    sparkle.style.left = e.clientX + "px";
+
+    sparkle.style.top = e.clientY + "px";
+
+    document.body.appendChild(sparkle);
+
+    setTimeout(() => {
+
+        sparkle.remove();
+
+    }, 800);
+
+});
+// ============================
+// SURPRISE MODAL
+// ============================
 
 const surpriseBtn = document.getElementById("surpriseBtn");
 
-const modal = document.getElementById("secretModal");
+const terminal = document.getElementById("terminalText");
 
-const terminal = document.getElementById("terminal");
+const errorMessage = document.getElementById("errorMessage");
 
-const meme = document.getElementById("meme");
+const memeSection = document.getElementById("memeSection");
 
-const terminalText = document.getElementById("terminalText");
+const surpriseModal = new bootstrap.Modal(
+    document.getElementById("surpriseModal")
+);
 
-const lines = [
+const compilerLines = [
 
-"Initializing Full Stack Project...",
-
-"",
-
-"Checking HTML............... ✅",
-
-"Checking CSS................ ✅",
-
-"Checking Bootstrap.......... ✅",
-
-"Checking JavaScript......... ✅",
-
-"Checking Sleep.............. ❌",
-
-"Coffee Level................ ☕☕☕☕☕",
-
-"Deadline.................... 2 Days 😭",
-
-"Student Panic............... ██████████ 100%",
-
-"",
-
-"ERROR 404",
-
-"Student Mental Peace Not Found 😭",
-
-"",
-
-"Opening Secret..."
-
+    "Initializing Project...",
+    "Loading HTML.....................✔",
+    "Loading CSS......................✔",
+    "Loading JavaScript...............✔",
+    "Optimizing Responsive Layout.....✔",
+    "Checking Mobile Compatibility....✔",
+    "Connecting Bootstrap.............✔",
+    "Building Tribute Website.........✔",
+    "",
+    "Compilation Successful ✔",
+    "",
+    "Running Program..."
 ];
 
-let index = 0;
+surpriseBtn.addEventListener("click", () => {
 
-if (surpriseBtn) {
+    terminal.textContent = "";
+    errorMessage.innerHTML = "";
+    memeSection.classList.add("d-none");
 
-surpriseBtn.onclick = function () {
+    surpriseModal.show();
 
-modal.style.display = "flex";
+    let i = 0;
 
-terminal.style.display = "block";
+    const loading = setInterval(() => {
 
-meme.style.display = "none";
+        if (i < compilerLines.length) {
 
-terminalText.innerHTML = "";
+            terminal.textContent += compilerLines[i] + "\n";
 
-index = 0;
+            terminal.scrollTop = terminal.scrollHeight;
 
-typeTerminal();
+            i++;
 
-}
+        } else {
 
-}
+            clearInterval(loading);
 
+            setTimeout(showFunnyError, 1500);
 
-// ==========================
-// Terminal Animation
-// ==========================
+        }
 
-function typeTerminal(){
-
-if(index < lines.length){
-
-terminalText.innerHTML += lines[index] + "<br>";
-
-index++;
-
-setTimeout(typeTerminal,450);
-
-}else{
-
-setTimeout(function(){
-
-terminal.style.display="none";
-
-meme.style.display="block";
-
-createConfetti();
-
-},1200);
-
-}
-
-}
-
-
-// ==========================
-// Close Surprise
-// ==========================
-
-function closeSecret(){
-
-modal.style.display="none";
-
-terminal.style.display="block";
-
-meme.style.display="none";
-
-terminalText.innerHTML="";
-
-}
-
-
-// ==========================
-// Confetti
-// ==========================
-
-function createConfetti(){
-
-for(let i=0;i<120;i++){
-
-let confetti=document.createElement("div");
-
-confetti.style.position="fixed";
-
-confetti.style.left=Math.random()*100+"vw";
-
-confetti.style.top="-20px";
-
-confetti.style.width="10px";
-
-confetti.style.height="10px";
-
-confetti.style.borderRadius="2px";
-
-let colors=["#FFD700","#9D5C2D","#FF4081","#00BCD4","#8BC34A","#FF9800"];
-
-confetti.style.background=colors[Math.floor(Math.random()*colors.length)];
-
-confetti.style.pointerEvents="none";
-
-confetti.style.zIndex="99999";
-
-document.body.appendChild(confetti);
-
-let duration=3000+Math.random()*2500;
-
-confetti.animate([
-
-{
-
-transform:"translateY(0) rotate(0deg)",
-
-opacity:1
-
-},
-
-{
-
-transform:`translateY(${window.innerHeight+100}px) rotate(720deg)`,
-
-opacity:0
-
-}
-
-],{
-
-duration:duration,
-
-easing:"linear"
+    }, 500);
 
 });
 
-setTimeout(()=>{
+// ============================
+// FUNNY ERROR
+// ============================
 
-confetti.remove();
+function showFunnyError() {
 
-},duration);
+    errorMessage.innerHTML =
+        "❌ ERROR 404 : Too Much Respect For Sir ❤️";
 
-}
+    setTimeout(() => {
 
-}
+        errorMessage.innerHTML =
+            "😂 Just kidding...";
 
+    }, 2000);
 
-// ==========================
-// Floating Hearts
-// ==========================
+    setTimeout(() => {
 
-function createHeart(){
+        memeSection.classList.remove("d-none");
 
-const heart=document.createElement("div");
+        launchConfetti();
 
-heart.innerHTML="❤️";
-
-heart.style.position="fixed";
-
-heart.style.left=Math.random()*100+"vw";
-
-heart.style.top="100vh";
-
-heart.style.fontSize=(20+Math.random()*20)+"px";
-
-heart.style.pointerEvents="none";
-
-heart.style.zIndex="999";
-
-heart.style.transition="6s linear";
-
-document.body.appendChild(heart);
-
-setTimeout(()=>{
-
-heart.style.transform="translateY(-120vh)";
-
-heart.style.opacity="0";
-
-},100);
-
-setTimeout(()=>{
-
-heart.remove();
-
-},6200);
+    }, 3500);
 
 }
 
-setInterval(createHeart,2500);
+// ============================
+// SIMPLE CONFETTI
+// ============================
 
+const canvas = document.getElementById("confetti");
+const ctx = canvas.getContext("2d");
 
-// ==========================
-// Mouse Sparkle
-// ==========================
+let particles = [];
 
-document.addEventListener("mousemove",function(e){
+function resizeCanvas() {
 
-const dot=document.createElement("div");
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
 
-dot.style.position="fixed";
+}
 
-dot.style.left=e.clientX+"px";
+resizeCanvas();
 
-dot.style.top=e.clientY+"px";
+window.addEventListener("resize", resizeCanvas);
 
-dot.style.width="8px";
+function launchConfetti() {
 
-dot.style.height="8px";
+    particles = [];
 
-dot.style.background="#FFD700";
+    for (let i = 0; i < 180; i++) {
 
-dot.style.borderRadius="50%";
+        particles.push({
 
-dot.style.pointerEvents="none";
+            x: Math.random() * canvas.width,
+            y: Math.random() * canvas.height - canvas.height,
+            r: Math.random() * 6 + 3,
+            d: Math.random() * 180,
+            color: randomColor(),
+            tilt: Math.random() * 10,
+            speed: Math.random() * 3 + 2
 
-dot.style.boxShadow="0 0 12px gold";
+        });
 
-dot.style.zIndex="9999";
+    }
 
-document.body.appendChild(dot);
+    animateConfetti();
 
-setTimeout(()=>{
+}
 
-dot.style.transition=".8s";
+function randomColor() {
 
-dot.style.transform="scale(4)";
+    const colors = [
 
-dot.style.opacity="0";
+        "#D4AF37",
+        "#9D5C2D",
+        "#FFD700",
+        "#FF6B6B",
+        "#4CAF50",
+        "#42A5F5"
 
-},10);
+    ];
 
-setTimeout(()=>{
+    return colors[
+        Math.floor(Math.random() * colors.length)
+    ];
 
-dot.remove();
+}
 
-},800);
+function animateConfetti() {
+
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    particles.forEach((p) => {
+
+        ctx.beginPath();
+
+        ctx.fillStyle = p.color;
+
+        ctx.fillRect(p.x, p.y, p.r, p.r);
+
+        p.y += p.speed;
+
+        p.x += Math.sin(p.d);
+
+        if (p.y > canvas.height) {
+
+            p.y = -20;
+
+        }
+
+    });
+
+    if (particles.length > 0) {
+
+        requestAnimationFrame(animateConfetti);
+
+    }
+
+    setTimeout(() => {
+
+        particles = [];
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    }, 6000);
+
+}
+
+// ============================
+// NAVBAR ACTIVE LINK
+// ============================
+
+const navLinks = document.querySelectorAll(".nav-link");
+
+navLinks.forEach(link => {
+
+    link.addEventListener("click", () => {
+
+        navLinks.forEach(item =>
+            item.classList.remove("active")
+        );
+
+        link.classList.add("active");
+
+    });
 
 });
+
+// ============================
+// SCROLL ANIMATION
+// ============================
+
+const cards = document.querySelectorAll(".card-box");
+
+const observer = new IntersectionObserver((entries) => {
+
+    entries.forEach(entry => {
+
+        if (entry.isIntersecting) {
+
+            entry.target.style.opacity = "1";
+            entry.target.style.transform = "translateY(0)";
+
+        }
+
+    });
+
+}, {
+    threshold: 0.2
+});
+
+cards.forEach(card => {
+
+    card.style.opacity = "0";
+    card.style.transform = "translateY(50px)";
+    card.style.transition = "0.8s";
+
+    observer.observe(card);
+
+});
+
+// ============================
+// CONSOLE MESSAGE
+// ============================
+
+console.log("%c🌸 Happy Guru Purnima 🌸",
+    "color:#D4AF37;font-size:24px;font-weight:bold;");
+
+console.log("%cThank You Keyur Gohil Sir ❤️",
+    "color:#9D5C2D;font-size:18px;font-weight:bold;");

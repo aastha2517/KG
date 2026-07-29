@@ -2,53 +2,76 @@
 <html lang="en">
 
 <head>
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Happy Guru Purnima | Keyur Gohil Sir</title>
+
+    <title>Guru Vandana | Guru Purnima Tribute</title>
 
     <!-- Bootstrap -->
+
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 
     <!-- Font Awesome -->
-    <link rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
 
     <!-- Google Font -->
-    <link
-        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
         rel="stylesheet">
 
+    <!-- CSS -->
+
     <link rel="stylesheet" href="style.css">
+
 </head>
 
 <body>
 
-    <!-- Floating Flowers -->
+    <!--======================
+        PRELOADER
+    =======================-->
 
-    <div class="flowers">
-        <span>🌸</span>
-        <span>🌼</span>
-        <span>🌺</span>
-        <span>🌸</span>
-        <span>🌼</span>
-        <span>🌺</span>
+    <div id="preloader">
+
+        <div class="loader-circle"></div>
+
+        <h2>Loading Guru Vandana...</h2>
+
     </div>
 
-    <!-- Navbar -->
+    <!--======================
+        FLOATING FLOWERS
+    =======================-->
 
-    <nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="flowers">
+
+        <span>🌸</span>
+        <span>🌼</span>
+        <span>🌺</span>
+        <span>🌸</span>
+        <span>🌼</span>
+        <span>🌺</span>
+        <span>🌸</span>
+
+    </div>
+
+    <!--======================
+        NAVBAR
+    =======================-->
+
+    <nav class="navbar navbar-expand-lg fixed-top">
 
         <div class="container">
 
-            <a class="navbar-brand fw-bold fs-3" href="#">
-                🌸 GuruVandana
+            <a class="navbar-brand" href="#">
+                Guru Vandana
             </a>
 
-            <button class="navbar-toggler"
-                data-bs-toggle="collapse"
-                data-bs-target="#menu">
+            <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu">
 
-                <span class="navbar-toggler-icon"></span>
+                <i class="fa-solid fa-bars"></i>
 
             </button>
 
@@ -57,23 +80,27 @@
                 <ul class="navbar-nav ms-auto">
 
                     <li class="nav-item">
-                        <a class="nav-link active" href="#">Home</a>
+                        <a class="nav-link active" href="#home">
+                            Home
+                        </a>
                     </li>
 
                     <li class="nav-item">
-                        <a class="nav-link" href="#">Journey</a>
+                        <a class="nav-link" href="#about">
+                            About
+                        </a>
                     </li>
 
                     <li class="nav-item">
-                        <a class="nav-link" href="#">Gallery</a>
+                        <a class="nav-link" href="#message">
+                            Wishes
+                        </a>
                     </li>
 
                     <li class="nav-item">
-                        <a class="nav-link" href="#">Wishes</a>
-                    </li>
-
-                    <li class="nav-item">
-                        <a class="nav-link" href="#">Contact</a>
+                        <a class="nav-link" href="#surprise">
+                            Surprise
+                        </a>
                     </li>
 
                 </ul>
@@ -84,9 +111,11 @@
 
     </nav>
 
-    <!-- Hero Section -->
+    <!--======================
+        HERO SECTION
+    =======================-->
 
-    <section class="hero">
+    <section id="home" class="hero">
 
         <div class="container">
 
@@ -94,46 +123,44 @@
 
                 <div class="col-lg-6">
 
-                    <h5 class="gold">
-                        🌼 Happy Guru Purnima
-                    </h5>
+                    <span class="badge-title">
+
+                        Happy Guru Purnima 🌸
+
+                    </span>
 
                     <h1>
-                        Every Great Developer...
-                        <br>
-                        <span id="typing"></span>
+
+                        Thank You
+
+                        <span>
+
+                            Keyur Gohil Sir
+
+                        </span>
+
                     </h1>
 
-                    <p class="mt-4">
+                    <p class="hero-text">
 
-                        Dear <strong>Keyur Gohil Sir</strong>,
-
-                        Thank you for believing in us,
-                        encouraging us,
-                        and making coding enjoyable.
-
-                        Every line of code we write today
-                        is inspired by your guidance.
+                        Every successful student has a great mentor behind
+                        their journey.
 
                     </p>
 
-                    <div class="mt-5">
+                    <h4 id="typing"></h4>
 
-                        <!-- Message Button -->
+                    <div class="hero-buttons">
 
-                        <button id="giftBtn"
-                            class="btn btn-warning btn-lg me-3">
+                        <button class="btn1" data-bs-toggle="modal" data-bs-target="#wishModal">
 
-                            📩 Message
+                            Open Message
 
                         </button>
 
-                        <!-- Surprise Button -->
+                        <button class="btn2" onclick="scrollToSurprise()">
 
-                        <button id="surpriseBtn"
-                            class="btn btn-danger btn-lg">
-
-                            🎁 Open Surprise
+                            Surprise
 
                         </button>
 
@@ -141,15 +168,11 @@
 
                 </div>
 
-                <!-- Sir Image -->
-
                 <div class="col-lg-6 text-center">
 
-                    <div class="photo">
+                    <div class="sir-image">
 
-                        <img src="images/image.jpg"
-                            class="img-fluid"
-                            alt="Keyur Gohil Sir">
+                        <img src="images/sir.jpg" alt="Keyur Gohil Sir">
 
                     </div>
 
@@ -161,111 +184,180 @@
 
     </section>
 
-    <!-- Message Popup -->
+    <!--======================
+        ABOUT
+    =======================-->
 
-    <div class="gift-popup" id="popup">
+    <section id="about" class="about">
 
-        <div class="gift-box">
+        <div class="container">
 
-            <h1>🎉 Happy Guru Purnima 🎉</h1>
+            <div class="section-title">
 
-            <h2>Dear Keyur Gohil Sir</h2>
+                <h2>
 
-            <p>
+                    A Great Teacher
 
-                Thank you for every lesson,
-                every motivation,
-                every debugging session,
-                and every smile.
+                </h2>
 
-                ❤️
+                <p>
 
-            </p>
+                    A guru is someone who lights the path of knowledge,
+                    inspires confidence,
+                    and transforms ordinary students into extraordinary
+                    individuals.
 
-            <button class="btn btn-dark"
-                onclick="closeGift()">
+                </p>
 
-                Close
+            </div>
 
-            </button>
+            <div class="row row-gap-3">
 
-        </div>
+                <div class="col-md-4">
 
-    </div>
+                    <div class="card-box">
 
-    <!-- Surprise Modal -->
+                        <i class="fa-solid fa-book-open"></i>
 
-    <div id="secretModal" class="secret-modal">
+                        <h4>Knowledge</h4>
 
-        <div class="secret-box">
+                        <p>
 
-            <!-- Terminal -->
+                            Thank you for sharing valuable knowledge with us.
 
-            <div id="terminal">
+                        </p>
 
-                <h3 class="mb-4">
+                    </div>
 
-                    💻 VS Code Compiler
+                </div>
 
-                </h3>
+                <div class="col-md-4">
 
-                <div id="terminalText">
+                    <div class="card-box">
+
+                        <i class="fa-solid fa-lightbulb"></i>
+
+                        <h4>Inspiration</h4>
+
+                        <p>
+
+                            Your guidance motivates every student to dream
+                            bigger.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="col-md-4">
+
+                    <div class="card-box">
+
+                        <i class="fa-solid fa-heart"></i>
+
+                        <h4>Respect</h4>
+
+                        <p>
+
+                            We are grateful for your dedication and support.
+
+                        </p>
+
+                    </div>
 
                 </div>
 
             </div>
 
-            <!-- Meme -->
+        </div>
 
-            <div id="meme" style="display:none;">
+    </section>
+    <!--======================
+        MESSAGE SECTION
+    =======================-->
 
-                <h2 class="text-danger fw-bold">
+    <section id="message" class="message-section">
 
-                    😂 Every Developer's Reality
+        <div class="container text-center">
 
-                </h2>
+            <h2>Guru Purnima Wishes 🌸</h2>
 
-                <h4 class="mt-4">
+            <p>
+                A small tribute filled with gratitude and respect for our wonderful mentor.
+            </p>
 
-                    When
-                    <span class="text-primary">
+            <button class="btn1" data-bs-toggle="modal" data-bs-target="#wishModal">
 
-                        Keyur Sir
+                Read Special Message ❤️
 
-                    </span>
+            </button>
 
-                    says...
+        </div>
 
-                </h4>
+    </section>
 
-                <h3 class="mb-4">
+    <!--======================
+        WISH MODAL
+    =======================-->
 
-                    "Complete the Full Stack Project in
+    <div class="modal fade" id="wishModal" tabindex="-1">
 
-                    <span class="text-danger">
+        <div class="modal-dialog modal-dialog-centered">
 
-                        2 Days
+            <div class="modal-content">
 
-                    </span>"
+                <div class="modal-header">
 
-                </h3>
+                    <h4 class="modal-title">
 
-                <img src="images/meme.jfif"
-                    class="img-fluid rounded-4 shadow-lg"
-                    style="max-width:450px;">
+                        🌸 Happy Guru Purnima 🌸
 
-                <h2 class="mt-4">
+                    </h4>
 
-                    Me be like... 🤣🤣🤣
+                    <button class="btn-close" data-bs-dismiss="modal">
 
-                </h2>
+                    </button>
 
-                <button class="btn btn-success mt-4"
-                    onclick="closeSecret()">
+                </div>
 
-                    😂 Close
+                <div class="modal-body">
 
-                </button>
+                    <p>
+
+                        Dear <b>Keyur Gohil Sir</b>,
+
+                    </p>
+
+                    <p>
+
+                        On this auspicious occasion of Guru Purnima,
+                        thank you for inspiring us with your knowledge,
+                        patience, and encouragement.
+
+                    </p>
+
+                    <p>
+
+                        Your guidance has helped us grow not only as
+                        students but also as better individuals.
+
+                    </p>
+
+                    <p>
+
+                        Wishing you happiness, good health,
+                        and continued success.
+
+                    </p>
+
+                    <h5>
+
+                        Happy Guru Purnima Sir ❤️
+
+                    </h5>
+
+                </div>
 
             </div>
 
@@ -273,9 +365,168 @@
 
     </div>
 
+    <!--======================
+        SURPRISE
+    =======================-->
+
+    <section id="surprise" class="surprise-section">
+
+        <div class="container text-center">
+
+            <h2>
+
+                🎁 One Last Surprise
+
+            </h2>
+
+            <p>
+
+                Click the button below...
+
+            </p>
+
+            <button id="surpriseBtn" class="btn1">
+
+                Open Surprise
+
+            </button>
+
+        </div>
+
+    </section>
+
+    <!--======================
+        SURPRISE MODAL
+    =======================-->
+
+    <div class="modal fade" id="surpriseModal" tabindex="-1">
+
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+
+            <div class="modal-content">
+
+                <div class="modal-header">
+
+                    <h4>
+
+                        VS Code Loading...
+
+                    </h4>
+
+                    <button class="btn-close" data-bs-dismiss="modal">
+
+                    </button>
+
+                </div>
+
+                <div class="modal-body">
+
+                    <!-- VS CODE -->
+
+                    <div class="vscode-window">
+
+                        <div class="title-bar">
+
+                            <span></span>
+                            <span></span>
+                            <span></span>
+
+                        </div>
+
+                        <div class="terminal">
+
+                            <pre id="terminalText">
+Initializing Project...
+
+Loading HTML...
+Loading CSS...
+Loading JavaScript...
+
+Compiling...
+
+Please Wait...
+</pre>
+
+                        </div>
+
+                    </div>
+
+                    <div id="errorMessage">
+
+                    </div>
+
+                    <div id="memeSection" class="text-center mt-4 d-none">
+                        <p></p>
+                        <img src="images/meme2.jfif" class="img-fluid rounded shadow" alt="Funny Meme">
+
+                        <h3 class="mt-4">
+
+                            😂 Thank You Sir!
+
+                        </h3>
+
+                        <p>
+                            Sir kal milte hai if hamra project complete ho gaya ho to👋👋.....
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- HEARTS -->
+
+    <div id="hearts"></div>
+
+    <!-- SPARKLES -->
+
+    <div id="sparkles"></div>
+
+    <!-- CONFETTI -->
+
+    <canvas id="confetti"></canvas>
+
+    <!--======================
+        FOOTER
+    =======================-->
+
+    <footer>
+
+        <div class="container text-center">
+
+            <h3>
+
+                Guru Vandana
+
+            </h3>
+
+            <p>
+
+                "A teacher takes a hand,
+                opens a mind,
+                and touches a heart."
+
+            </p>
+
+            <p>
+
+                Made with ❤️ by Students
+
+            </p>
+
+        </div>
+
+    </footer>
+
     <!-- Bootstrap -->
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- JS -->
 
     <script src="script.js"></script>
 
